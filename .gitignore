@@ -8,3 +8,5 @@ docs/*
 !docs/*.pdf
 !docs/*.docx
 !docs/*.pages
+!docs/RF_Presentation
+docs/RF_Presentation/*.html
