@@ -114,4 +114,78 @@ Master 1 Informatique\\Année universitaire 2026--2027
 {\fontsize{9.5}{11}\selectfont Les classifieurs utilisent ces vecteurs de caractéristiques, pas les pixels de l'image.\par}
 \end{columns}
 \end{frame}
+
+% 2 — Protocole expérimental
+\begin{frame}[t]{Des signatures à la classification}
+\vspace{-1.3mm}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,every node/.style={font=\fontsize{9}{11}\selectfont},
+ process/.style={draw=RFRule,fill=RFSoft,rounded corners=.8mm,align=center,inner sep=1mm}]
+% Préparation des données
+\node[process,minimum width=41.6mm,minimum height=10mm] (read) at (21,-5) {\textbf{Lecture en C++}\\{\color{RFMuted}\footnotesize 5 signatures par image}};
+\node[process,minimum width=41.6mm,minimum height=10mm] (check) at (72,-5) {\textbf{Regroupement par image}\\{\color{RFMuted}\footnotesize \texttt{Sample} : classe + 5 vecteurs}};
+\node[process,minimum width=41.6mm,minimum height=10mm] (sample) at (123,-5) {\textbf{Vérification}\\{\color{RFMuted}\footnotesize Dimensions, 5 signatures}};
+\draw[->,RFRed,thick] (read.east)--(check.west);
+\draw[->,RFRed,thick] (check.east)--(sample.west);
+% Classification supervisée
+\node[anchor=north west,inner sep=0pt,text=RFDeep,font=\fontsize{11}{13}\selectfont\bfseries] at (0,-13.5) {Classification supervisée};
+\node[process,minimum width=27mm,minimum height=9mm] (knn) at (13.5,-25) {\textbf{k-NN}\\\footnotesize L1 ou L2};
+\node[process,minimum width=33mm,minimum height=9mm] (vote) at (51,-25) {\textbf{Vote majoritaire}\\\footnotesize 5 prédictions k-NN};
+\draw[->,RFRed,thick] (knn.east)--(vote.west);
+\node[anchor=north west,text width=67mm,inner sep=0pt,align=left] at (0,-31.2) {k-NN : la classe la plus fréquente parmi les $k$ plus proches voisins.};
+\node[process,minimum width=27mm,minimum height=8mm] (svm) at (13.5,-45) {\textbf{SVM (OpenCV)}};
+\node[anchor=west,text width=38mm,align=left,inner sep=0pt] at (30,-45) {Apprendre une frontière de décision (noyau RBF).};
+% LOO
+\node[anchor=north west,inner sep=0pt,text=RFDeep,font=\fontsize{11}{13}\selectfont\bfseries] at (74,-13.5) {Leave-one-out (LOO)};
+\foreach \r/\lab/\held in {0/1/0,1/2/1,2/N/5}{
+  \node[anchor=west,text=RFMuted,inner sep=0pt,font=\footnotesize] at (74,-21-\r*4.4) {Test \lab};
+  \foreach \c in {0,...,5}{
+    \ifnum\c=4\relax
+      \node[inner sep=0pt,text=RFMuted] at (89+\c*7+2.9,-21-\r*4.4) {$\cdots$};
+    \else
+    \ifnum\c=\held\relax
+      \fill[RFRed,rounded corners=.35mm] (89+\c*7,-21-\r*4.4-1.45) rectangle ++(5.8,2.9);
+    \else
+      \fill[RFRule,rounded corners=.35mm] (89+\c*7,-21-\r*4.4-1.45) rectangle ++(5.8,2.9);
+    \fi
+    \fi
+  }
+  \node at (134,-21-\r*4.4) {$\to\;\widehat{C}$};
+}
+\fill[RFRed,rounded corners=.35mm] (74,-35) rectangle ++(3,3);
+\node[anchor=west,inner sep=0pt,font=\footnotesize] at (78.4,-33.5) {Image testée};
+\fill[RFRule,rounded corners=.35mm] (103,-35) rectangle ++(3,3);
+\node[anchor=west,inner sep=0pt,font=\footnotesize] at (107.4,-33.5) {Références};
+\node[anchor=north west,text width=69mm,inner sep=0pt,align=left] at (74,-36.6) {Chaque image est testée une fois, hors de ses propres références.};
+\node[anchor=north west,inner sep=0pt] at (74,-44) {\fontsize{9}{10}\selectfont\setlength{\tabcolsep}{2.8mm}\begin{tabular}{@{}lrrr@{}}
+\toprule
+Classes & 6 & 12 & 18\\
+Images testées & 72 & 144 & 216\\
+Références / test & 71 & 143 & 215\\\bottomrule
+\end{tabular}};
+% Clustering indépendant
+\node[anchor=north west,draw=RFRule,fill=RFSoft,rounded corners=.8mm,inner sep=1.5mm,text width=140.5mm,align=left] at (0,-59) {\textbf{\color{RFDeep}k-means : regroupement non supervisé}\hfill 72 images, $K=6$ groupes, 20 initialisations\\[.5mm]Les classes réelles servent uniquement à mesurer la pureté des groupes. Pas de LOO.};
+\end{tikzpicture}
+\end{frame}
+
+% 3 — Expérience 1 : k-NN
+\begin{frame}[t]{k-NN : influence du descripteur et de $k$}
+\vspace{.3mm}
+{\color{RFMuted}\fontsize{9}{11}\selectfont 6 classes $\cdot$ 72 images $\cdot$ LOO $\cdot$ 50 configurations : 5 descripteurs, 2 distances, 5 valeurs de $k$\par}
+\vspace{.6mm}
+\centering
+\includegraphics[width=\linewidth]{assets/knn_6classes.pdf}\par
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{.32\textwidth}
+{\color{RFDeep}\bfseries\fontsize{11}{13}\selectfont 9 configurations à 100\,\%\par}
+{\fontsize{9.5}{11}\selectfont ART, GFD et Zernike7 : 72/72 pour certains réglages.\par}
+\column{.32\textwidth}
+{\color{RFDeep}\bfseries\fontsize{11}{13}\selectfont Effet de $k$\par}
+{\fontsize{9.5}{11}\selectfont SA : 60 $\to$ 51 bonnes réponses en L2 ($k=1\to9$).\par}
+\column{.32\textwidth}
+{\color{RFDeep}\bfseries\fontsize{11}{13}\selectfont L1 contre L2\par}
+{\fontsize{9.5}{11}\selectfont 14 égalités sur 25 ; au plus une image d'écart.\par}
+\end{columns}
+\end{frame}
 \end{document}
