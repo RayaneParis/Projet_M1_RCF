@@ -484,4 +484,55 @@ Vote ($k=9$) & 97,22\,\% & 0,976 & 0,972 & 0,973\\
 \vspace{.8mm}
 {\color{RFDeep}\bfseries\fontsize{10.5}{12}\selectfont GFD : 210/216 avec k-NN, contre 197/216 avec SVM.\par}
 \end{frame}
+
+% 10 — Conclusion
+\begin{frame}[t]{Conclusion}
+\vspace{.2mm}
+{\color{RFDeep}\bfseries\fontsize{13}{15}\selectfont Sur SharvitB2, nous retiendrions GFD + k-NN (L2, $k=1$).\par}
+\vspace{1.4mm}
+{\color{RFMuted}\fontsize{9}{11}\selectfont 18 classes $\cdot$ 216 images $\cdot$ LOO\par}
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+{\bfseries\fontsize{11}{13}\selectfont Même classifieur, deux descripteurs\par}
+\vspace{.6mm}
+{\color{RFMuted}\fontsize{8.5}{10}\selectfont k-NN, L2, $k=1$\par}
+\vspace{1mm}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[RFSoft] (0,0) rectangle (64,19);
+\node[anchor=west,font=\fontsize{9}{11}\selectfont] at (2,14) {GFD};
+\fill[RFRed] (15,12) rectangle ({15+34*210/216},16);
+\node[anchor=east,font=\bfseries\fontsize{9}{11}\selectfont] at (62,14) {210};
+\node[anchor=west,font=\fontsize{9}{11}\selectfont] at (2,5) {SA};
+\fill[RFMuted!55] (15,3) rectangle ({15+34*146/216},7);
+\node[anchor=east,font=\bfseries\fontsize{9}{11}\selectfont] at (62,5) {146};
+\end{tikzpicture}\par
+{\color{RFDeep}\bfseries\fontsize{11}{13}\selectfont +64 images reconnues avec GFD\par}
+\column{.48\textwidth}
+{\bfseries\fontsize{11}{13}\selectfont Même descripteur, deux classifieurs\par}
+\vspace{.6mm}
+{\color{RFMuted}\fontsize{8.5}{10}\selectfont GFD : SVM RBF ($C=1$, $\gamma=1/d$)\par}
+\vspace{1mm}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[RFSoft] (0,0) rectangle (64,19);
+\node[anchor=west,font=\fontsize{9}{11}\selectfont] at (2,14) {k-NN};
+\fill[RFRed] (15,12) rectangle ({15+34*210/216},16);
+\node[anchor=east,font=\bfseries\fontsize{9}{11}\selectfont] at (62,14) {210};
+\node[anchor=west,font=\fontsize{9}{11}\selectfont] at (2,5) {SVM};
+\fill[RFMuted!55] (15,3) rectangle ({15+34*197/216},7);
+\node[anchor=east,font=\bfseries\fontsize{9}{11}\selectfont] at (62,5) {197};
+\end{tikzpicture}\par
+{\color{RFDeep}\bfseries\fontsize{11}{13}\selectfont +13 images reconnues avec k-NN\par}
+\end{columns}
+\vspace{1mm}
+{\fontsize{10}{12}\selectfont \textbf{Vote :} 209/216, une image de moins que GFD seul (L2, $k=1$).\par}
+{\fontsize{10}{12}\selectfont \textbf{GFD :} meilleure macro PR-AUC (0,973, L2, $K=12$).\par}
+\vfill
+\centering
+{\color{RFDeep}\bfseries\fontsize{16}{18}\selectfont Merci.\par}
+\vspace{.8mm}
+{\color{RFMuted}\fontsize{6.5}{8}\selectfont 
+Code et résultats : \href{https://github.com/RayaneParis/Projet_M1_RCF}{github.com/RayaneParis/Projet\_M1\_RCF}\par}
+\vspace{.7mm}
+\end{frame}
 \end{document}
