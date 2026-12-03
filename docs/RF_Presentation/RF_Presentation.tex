@@ -308,4 +308,147 @@ Références / test & 71 & 143 & 215\\\bottomrule
 \raggedright
 {\fontsize{10}{12}\selectfont\textbf{\color{RFDeep}SA :} 54,17\,\% (39/72) pour la SSE minimale, mais 77,78\,\% (56/72) avec une autre initialisation.\par}
 \end{frame}
+% 6 — Expérience 4 : évaluation par classe
+\begin{frame}[t]{Analyse des erreurs par classe}
+\vspace{.3mm}
+{\color{RFMuted}\fontsize{9}{11}\selectfont 6 classes $\cdot$ 72 images $\cdot$ LOO $\cdot$ distance L2\par}
+\vspace{1.4mm}
+\centering
+\begin{tikzpicture}[x=1mm,y=.77mm,every node/.style={font=\fontsize{9}{10.5}\selectfont}]
+\definecolor{VPCol}{HTML}{C9E5D9}
+\definecolor{FPCol}{HTML}{F3D9AF}
+\definecolor{FNCol}{HTML}{F0C3CD}
+\definecolor{VNCol}{HTML}{F0EFF0}
+\node[anchor=north west,inner sep=0pt,text=RFDeep,font=\fontsize{11}{13}\selectfont\bfseries] at (0,0) {SA : matrice de confusion ($k=1$)};
+\node[anchor=north,inner sep=0pt,text=RFMuted,font=\fontsize{8}{9}\selectfont] at (40,-6) {Classes prédites};
+\node[rotate=90,inner sep=0pt,text=RFMuted,font=\fontsize{8}{9}\selectfont] at (1,-28) {Classes réelles};
+\foreach \j in {1,...,6}{
+ \node[font=\fontsize{8.5}{10}\selectfont,inner sep=0pt] at ({12+8*\j},-12) {C\j};
+ \node[font=\fontsize{8.5}{10}\selectfont,inner sep=0pt] at (11,{-11-5.8*\j}) {C\j};
+}
+\fill[VPCol] (16.15,-19.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (20,-16.80) {8};
+\fill[FNCol] (24.15,-19.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (28,-16.80) {0};
+\fill[FNCol] (32.15,-19.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (36,-16.80) {0};
+\fill[FNCol] (40.15,-19.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (44,-16.80) {4};
+\fill[FNCol] (48.15,-19.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (52,-16.80) {0};
+\fill[FNCol] (56.15,-19.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (60,-16.80) {0};
+\fill[FPCol] (16.15,-25.35) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (20,-22.60) {0};
+\fill[VNCol] (24.15,-25.35) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (28,-22.60) {12};
+\fill[VNCol] (32.15,-25.35) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (36,-22.60) {0};
+\fill[VNCol] (40.15,-25.35) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (44,-22.60) {0};
+\fill[VNCol] (48.15,-25.35) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (52,-22.60) {0};
+\fill[VNCol] (56.15,-25.35) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (60,-22.60) {0};
+\fill[FPCol] (16.15,-31.15) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (20,-28.40) {0};
+\fill[VNCol] (24.15,-31.15) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (28,-28.40) {0};
+\fill[VNCol] (32.15,-31.15) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (36,-28.40) {9};
+\fill[VNCol] (40.15,-31.15) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (44,-28.40) {0};
+\fill[VNCol] (48.15,-31.15) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (52,-28.40) {3};
+\fill[VNCol] (56.15,-31.15) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (60,-28.40) {0};
+\fill[FPCol] (16.15,-36.95) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (20,-34.20) {3};
+\fill[VNCol] (24.15,-36.95) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (28,-34.20) {0};
+\fill[VNCol] (32.15,-36.95) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (36,-34.20) {0};
+\fill[VNCol] (40.15,-36.95) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (44,-34.20) {8};
+\fill[VNCol] (48.15,-36.95) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (52,-34.20) {1};
+\fill[VNCol] (56.15,-36.95) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (60,-34.20) {0};
+\fill[FPCol] (16.15,-42.75) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (20,-40.00) {0};
+\fill[VNCol] (24.15,-42.75) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (28,-40.00) {0};
+\fill[VNCol] (32.15,-42.75) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (36,-40.00) {1};
+\fill[VNCol] (40.15,-42.75) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (44,-40.00) {0};
+\fill[VNCol] (48.15,-42.75) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (52,-40.00) {11};
+\fill[VNCol] (56.15,-42.75) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (60,-40.00) {0};
+\fill[FPCol] (16.15,-48.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (20,-45.80) {0};
+\fill[VNCol] (24.15,-48.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (28,-45.80) {0};
+\fill[VNCol] (32.15,-48.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (36,-45.80) {0};
+\fill[VNCol] (40.15,-48.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (44,-45.80) {0};
+\fill[VNCol] (48.15,-48.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,text=RFMuted] at (52,-45.80) {0};
+\fill[VNCol] (56.15,-48.55) rectangle ++(7.7,5.5);
+\node[inner sep=0pt,font=\fontsize{10}{11}\selectfont\bfseries] at (60,-45.80) {12};
+\draw[RFRule] (67,0)--(67,-48.9);
+\node[anchor=north west,inner sep=0pt,text=RFDeep,font=\fontsize{11}{13}\selectfont\bfseries] at (71,0) {C1 : une classe contre les autres};
+\foreach \x/\y/\col/\lab/\val in {71/-9/VPCol/VP/8,89/-9/FPCol/FP/3,107/-9/FNCol/FN/4,125/-9/VNCol/VN/57}{
+ \fill[\col,rounded corners=.5mm] (\x,\y-2.2) rectangle ++(3.3,4.4);
+ \node[anchor=west,inner sep=0pt,font=\fontsize{10}{12}\selectfont] at (\x+4.5,\y) {\lab{} = \textbf{\val}};
+}
+\node[anchor=north west,inner sep=0pt,font=\fontsize{10}{12}\selectfont] at (71,-16) {$\displaystyle\text{Précision}=\frac{8}{8+3}=72{,}7\,\%$};
+\node[anchor=north west,inner sep=0pt,font=\fontsize{10}{12}\selectfont] at (71,-28) {$\displaystyle\text{Rappel}=\frac{8}{8+4}=66{,}7\,\%$};
+\node[anchor=north west,inner sep=0pt,font=\fontsize{10}{12}\selectfont] at (71,-40) {$\displaystyle F_1=\frac{2\times 8}{2\times8+3+4}=69{,}6\,\%$};
+\end{tikzpicture}\par
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{.63\textwidth}
+{\fontsize{8.5}{10}\selectfont\setlength{\tabcolsep}{2.4mm}\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Configuration & Taux & Préc. macro & Rappel macro & F1 macro\\
+\midrule
+SA ($k=1$) & 83,33\,\% & 0,838 & 0,833 & 0,833\\
+ART ($k=5$) & 98,61\,\% & 0,987 & 0,986 & 0,986\\
+Vote ($k=9$) & 97,22\,\% & 0,976 & 0,972 & 0,973\\
+\bottomrule
+\end{tabular}\par}
+\column{.34\textwidth}
+{\color{RFDeep}\bfseries\fontsize{10}{12}\selectfont C5 avec SA\par}
+{\fontsize{9}{11}\selectfont 11 VP, 4 FP et 1 FN : rappel 91,7\,\%, précision 73,3\,\%.\par}
+\end{columns}
+\end{frame}
+
+% 7 — Courbes précision-rappel
+\begin{frame}[t]{Précision--rappel et PR-AUC}
+\vspace{.3mm}
+{\color{RFMuted}\fontsize{9}{11}\selectfont 18 classes $\cdot$ 216 images $\cdot$ LOO $\cdot$ L2 $\cdot$ $K=12$ voisins\par}
+\vspace{.5mm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+{\fontsize{10}{12}\selectfont\textbf{\color{RFDeep}Score k-NN :} $\dfrac{\text{voisins de la classe}}{12}$\par}
+\column{.49\textwidth}
+{\fontsize{10}{12}\selectfont\textbf{\color{RFDeep}Score du vote :} $\dfrac{\text{prédictions de la classe}}{5}$\par}
+\end{columns}
+\vspace{.2mm}
+\centering
+\includegraphics[width=\linewidth]{assets/pr_auc.pdf}\par
+\vspace{.6mm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+{\color{RFDeep}\bfseries\fontsize{10}{12}\selectfont Un seuil plus bas accepte plus d'images.\par}
+{\fontsize{9.5}{11}\selectfont Précision et rappel recalculés à chaque seuil.\par}
+\column{.49\textwidth}
+{\color{RFDeep}\bfseries\fontsize{10}{12}\selectfont GFD : meilleure aire moyenne (0,973).\par}
+{\fontsize{9.5}{11}\selectfont Sur C18, le vote dépasse GFD : 0,949 contre 0,906.\par}
+\end{columns}
+\end{frame}
 \end{document}
