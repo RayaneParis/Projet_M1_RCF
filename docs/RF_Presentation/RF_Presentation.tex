@@ -188,4 +188,124 @@ Références / test & 71 & 143 & 215\\\bottomrule
 {\fontsize{9.5}{11}\selectfont 14 égalités sur 25 ; au plus une image d'écart.\par}
 \end{columns}
 \end{frame}
+% 4 — Expérience 2 : vote majoritaire
+\begin{frame}[t]{Vote majoritaire : cinq décisions, une classe}
+\vspace{.3mm}
+{\color{RFMuted}\fontsize{9}{11}\selectfont 6 classes $\cdot$ 72 images $\cdot$ LOO $\cdot$ 10 couples distance--$k$\par}
+\vspace{1mm}
+\centering
+\begin{tikzpicture}[x=1mm,y=.83mm,>=stealth,every node/.style={font=\fontsize{9}{10.5}\selectfont},
+ voteclass/.style={draw=RFRule,fill=RFSoft,rounded corners=.7mm,minimum width=11mm,minimum height=4.7mm,inner sep=.6mm}]
+\node[anchor=north west,inner sep=0pt,text=RFDeep,font=\fontsize{11}{13}\selectfont\bfseries] at (0,0) {Fusion des prédictions};
+\node[anchor=north west,inner sep=0pt,font=\fontsize{8}{9}\selectfont,text=RFMuted] at (0,-11) {Descripteur};
+\node[anchor=north,inner sep=0pt,font=\fontsize{8}{9}\selectfont,text=RFMuted] at (27,-11) {Prédiction k-NN};
+\foreach \i/\name/\cl in {0/ART/2,1/GFD/2,2/Zernike7/4,3/Yang/2,4/SA/4}{
+  \node[anchor=west,inner sep=0pt] (d\i) at (0,-18-6.5*\i) {\name};
+  \node[voteclass] (v\i) at (27,-18-6.5*\i) {C\cl};
+  \draw[->,RFMuted,thin] (d\i.east)--(v\i.west);
+  \draw[RFRed!65,thin] (v\i.east)--(38,-18-6.5*\i)--(38,-31);
+}
+\draw[->,RFRed,thick] (38,-31)--(43,-31);
+\node[draw=RFRed,fill=RFRed,text=white,rounded corners=.8mm,align=center,inner sep=1mm,minimum width=14mm] at (50.5,-31) {\textbf{C2}\\\fontsize{8}{9}\selectfont 3 voix};
+\node[anchor=north west,text width=58mm,align=left,inner sep=0pt] at (0,-50) {Même image, même distance et même $k$ pour les cinq k-NN.};
+\draw[RFRule] (63,0)--(63,-58);
+\node[anchor=north west,inner sep=0pt,text=RFDeep,font=\fontsize{11}{13}\selectfont\bfseries] at (67,0) {Vote contre le meilleur descripteur seul};
+\node[anchor=north west,inner sep=0pt,text=RFMuted,font=\fontsize{8.5}{10}\selectfont] at (67,-5.7) {Nombre d'images correctement reconnues / 72};
+% Axes communs : chaque graduation correspond à une image.
+\foreach \x/\lab in {75/L1,113/L2}{
+  \node[font=\bfseries,inner sep=0pt] at (\x+13.5,-12) {\lab};
+  \foreach \n in {69,70,71,72}{
+    \draw[RFRule,thin] (\x,{-42+7*(\n-69)})--(\x+27,{-42+7*(\n-69)});
+    \node[anchor=east,inner sep=1.6mm,font=\fontsize{8}{9}\selectfont,text=RFMuted] at (\x,{-42+7*(\n-69)}) {\n};
+  }
+  \foreach \i/\k in {0/1,1/3,2/5,3/7,4/9}{
+    \node[anchor=north,inner sep=.6mm,font=\fontsize{8}{9}\selectfont] at (\x+6.75*\i,-44) {\k};
+  }
+  \node[anchor=north,font=\fontsize{8}{9}\selectfont,text=RFMuted,inner sep=0pt] at (\x+13.5,-49) {$k$};
+}
+% Résultats CSV : L1, égalité dans les cinq configurations.
+\draw[RFMuted,dashed,thick] (75,-21)--(81.75,-21)--(88.5,-21)--(95.25,-28)--(102,-35);
+\draw[RFRed,thick] (75,-21)--(81.75,-21)--(88.5,-21)--(95.25,-28)--(102,-35);
+\foreach \i/\n in {0/72,1/72,2/72,3/71,4/70}{
+ \draw[RFMuted,fill=white,thick] (75+6.75*\i,{-42+7*(\n-69)}) circle (1.25mm);
+ \fill[RFRed] (75+6.75*\i,{-42+7*(\n-69)}) circle (.65mm);
+}
+% L2 : écart d'une image à k=9.
+\draw[RFMuted,dashed,thick] (113,-21)--(119.75,-21)--(126.5,-28)--(133.25,-28)--(140,-42);
+\draw[RFRed,thick] (113,-21)--(119.75,-21)--(126.5,-28)--(133.25,-28)--(140,-35);
+\foreach \i/\n in {0/72,1/72,2/71,3/71,4/69}{
+ \draw[RFMuted,fill=white,thick] (113+6.75*\i,{-42+7*(\n-69)}) circle (1.25mm);
+}
+\foreach \i/\n in {0/72,1/72,2/71,3/71,4/70}{
+ \fill[RFRed] (113+6.75*\i,{-42+7*(\n-69)}) circle (.65mm);
+}
+\draw[<->,RFRed,thick] (142.4,-35)--(142.4,-42);
+\draw[RFRed,thick] (67,-55)--(73,-55);\fill[RFRed] (70,-55) circle (.65mm);
+\node[anchor=west,inner sep=0pt,font=\fontsize{8.5}{10}\selectfont] at (75,-55) {Vote};
+\draw[RFMuted,dashed,thick] (91,-55)--(97,-55);\draw[RFMuted,fill=white,thick] (94,-55) circle (1.05mm);
+\node[anchor=west,inner sep=0pt,font=\fontsize{8.5}{10}\selectfont] at (99,-55) {Meilleur descripteur seul};
+\end{tikzpicture}\par
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+{\color{RFDeep}\bfseries\fontsize{11}{13}\selectfont 9 égalités sur 10\par}
+{\fontsize{9.5}{11}\selectfont Le vote peut corriger des erreurs isolées.\par}
+\column{.48\textwidth}
+{\color{RFDeep}\bfseries\fontsize{11}{13}\selectfont +1 image en L2, $k=9$\par}
+{\fontsize{9.5}{11}\selectfont Vote : 70/72 ; meilleur seul : 69/72.\par}
+\end{columns}
+\end{frame}
+
+% 5 — Expérience 3 : k-means
+\begin{frame}[t]{k-means : influence de l'initialisation}
+\vspace{.3mm}
+{\color{RFMuted}\fontsize{9}{11}\selectfont 6 classes $\cdot$ 72 images $\cdot$ $K=6$ groupes $\cdot$ 20 initialisations par descripteur $\cdot$ essai retenu : SSE minimale\par}
+\vspace{1.5mm}
+\centering
+\begin{tikzpicture}[x=1mm,y=.88mm,every node/.style={font=\fontsize{9}{11}\selectfont}]
+\definecolor{ClassA}{HTML}{326CA8}
+\definecolor{ClassB}{HTML}{C64A42}
+\node[anchor=north west,inner sep=0pt,text=RFDeep,font=\fontsize{11}{13}\selectfont\bfseries] at (0,0) {Pureté sur 20 initialisations};
+\node[anchor=north east,inner sep=0pt,text=RFMuted,font=\fontsize{8}{9}\selectfont] at (81,-5.7) {Retenue};
+\foreach \v in {50,60,70,80,90,100}{
+  \draw[RFRule,thin] ({17+(.9*(\v-45))},-10)--({17+(.9*(\v-45))},-45);
+  \node[anchor=north,inner sep=1mm,text=RFMuted,font=\fontsize{8}{9}\selectfont] at ({17+.9*(\v-45)},-45) {\v};
+}
+\foreach \i/\name/\lo/\hi/\val/\disp in {0/ART/65.2778/98.6111/98.6111/{98,61},1/GFD/63.8889/97.2222/97.2222/{97,22},2/SA/50/77.7778/54.1667/{54,17},3/Yang/61.1111/94.4444/79.1667/{79,17},4/Zernike7/66.6667/98.6111/97.2222/{97,22}}{
+  \node[anchor=west,inner sep=0pt] at (0,{-13-7.5*\i}) {\name};
+  \draw[RFMuted!75,line width=1.5pt,line cap=round] ({17+.9*(\lo-45)},{-13-7.5*\i})--({17+.9*(\hi-45)},{-13-7.5*\i});
+  \foreach \x in {\lo,\hi}{\draw[RFMuted,line width=.7pt] ({17+.9*(\x-45)},{-14.4-7.5*\i})--({17+.9*(\x-45)},{-11.6-7.5*\i});}
+  \fill[RFRed] ({17+.9*(\val-45)},{-13-7.5*\i}) circle (1.3mm);
+  \node[anchor=east,inner sep=0pt,font=\fontsize{9}{11}\selectfont\bfseries,text=RFDeep] at (81,{-13-7.5*\i}) {\disp\,\%};
+}
+\node[anchor=north,inner sep=0pt,text=RFMuted,font=\fontsize{8}{9}\selectfont] at (42,-51.5) {Pureté (\%)};
+\draw[RFMuted!75,line width=1.5pt] (0,-57)--(6,-57);
+\node[anchor=west,inner sep=0pt,font=\fontsize{8}{9}\selectfont] at (8,-57) {Min. -- max.};
+\fill[RFRed] (37,-57) circle (1.3mm);
+\node[anchor=west,inner sep=0pt,font=\fontsize{8}{9}\selectfont] at (40,-57) {SSE minimale};
+\draw[RFRule] (84,0)--(84,-60);
+\node[anchor=north west,inner sep=0pt,text=RFDeep,font=\fontsize{11}{13}\selectfont\bfseries] at (88,0) {SSE et pureté};
+\node[anchor=north west,inner sep=0pt,text=RFMuted,font=\fontsize{8.5}{10}\selectfont] at (88,-5.7) {Mêmes 8 points, deux partitions};
+% Chaque partition contient exactement les mêmes points, avec la même échelle.
+\begin{scope}[shift={(91,-17)}]
+  \foreach \x in {0,6}{\draw[RFMuted,rounded corners=1.6mm,fill=RFSoft] ({3.5*\x-2},-2) rectangle ++(7.5,7.5);}
+  \foreach \x in {0,1,6,7}{\fill[ClassA] ({3.5*\x},3.5) circle (1mm);\fill[ClassB] ({3.5*\x},0) circle (1mm);}
+  \foreach \x in {.5,6.5}{\draw[RFInk,thick] ({3.5*\x-.65},1.1)--({3.5*\x+.65},2.4) ({3.5*\x-.65},2.4)--({3.5*\x+.65},1.1);}
+\end{scope}
+\node[anchor=west,inner sep=0pt,text width=22mm,align=left,font=\fontsize{9}{10.5}\selectfont] at (120,-15.3) {SSE faible\\Pureté : \textbf{50\,\%}};
+\begin{scope}[shift={(91,-34)}]
+  \draw[ClassA!75,rounded corners=1.3mm,fill=ClassA!6] (-2,2) rectangle (26.5,5);
+  \draw[ClassB!75,rounded corners=1.3mm,fill=ClassB!6] (-2,-1.5) rectangle (26.5,1.5);
+  \foreach \x in {0,1,6,7}{\fill[ClassA] ({3.5*\x},3.5) circle (1mm);\fill[ClassB] ({3.5*\x},0) circle (1mm);}
+  \foreach \y in {0,3.5}{\draw[RFInk,thick] (11.6,{\y-.65})--(12.9,{\y+.65}) (11.6,{\y+.65})--(12.9,{\y-.65});}
+\end{scope}
+\node[anchor=west,inner sep=0pt,text width=22mm,align=left,font=\fontsize{9}{10.5}\selectfont] at (120,-32.3) {SSE élevée\\Pureté : \textbf{100\,\%}};
+\fill[ClassA] (90,-41) circle (.85mm);\fill[ClassB] (94,-41) circle (.85mm);
+\node[anchor=west,inner sep=0pt,font=\fontsize{8}{9}\selectfont] at (97,-41) {Classes réelles};
+\node[anchor=north west,inner sep=0pt,text width=55mm,align=left,font=\fontsize{9.5}{11}\selectfont] at (88,-46) {La SSE mesure la compacité, pas la concordance avec les classes réelles.};
+\end{tikzpicture}\par
+\vspace{1mm}
+\raggedright
+{\fontsize{10}{12}\selectfont\textbf{\color{RFDeep}SA :} 54,17\,\% (39/72) pour la SSE minimale, mais 77,78\,\% (56/72) avec une autre initialisation.\par}
+\end{frame}
 \end{document}
