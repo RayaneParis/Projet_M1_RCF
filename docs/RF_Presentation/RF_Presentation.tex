@@ -451,4 +451,37 @@ Vote ($k=9$) & 97,22\,\% & 0,976 & 0,972 & 0,973\\
 {\fontsize{9.5}{11}\selectfont Sur C18, le vote dépasse GFD : 0,949 contre 0,906.\par}
 \end{columns}
 \end{frame}
+
+% 8 — Expérience 5 : comparaison de 6, 12 et 18 classes
+\begin{frame}[t]{De 6 à 18 classes}
+\vspace{.3mm}
+{\color{RFMuted}\fontsize{9}{11}\selectfont k-NN et vote majoritaire $\cdot$ LOO $\cdot$ L2 $\cdot$ $k=1$ pour toutes les courbes\par}
+\vspace{.6mm}
+\centering
+\includegraphics[width=\linewidth]{assets/recognition_6_12_18.pdf}\par
+\vspace{.9mm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+{\color{RFDeep}\bfseries\fontsize{11}{13}\selectfont GFD : 210/216 ; vote : 209/216.\par}
+{\fontsize{9.5}{11}\selectfont GFD reste à 97,22\,\% de 12 à 18 classes.\par}
+\column{.47\textwidth}
+{\color{RFDeep}\bfseries\fontsize{11}{13}\selectfont SA : baisse de 15,74 points.\par}
+{\fontsize{9.5}{11}\selectfont Plus de classes concurrentes parmi les références.\par}
+\end{columns}
+\end{frame}
+
+
+% 9 — Expérience 6 : comparaison SVM et k-NN
+\begin{frame}[t]{SVM ou k-NN ?}
+\vspace{.3mm}
+{\color{RFMuted}\fontsize{9}{11}\selectfont 18 classes $\cdot$ 216 images $\cdot$ LOO $\cdot$ mêmes descripteurs\par}
+\vspace{1mm}
+{\fontsize{10}{12}\selectfont\textbf{SVM (OpenCV) :} noyau RBF, $C=1$, $\gamma=1/d$ ($d$ : dimension du vecteur).\par}
+{\fontsize{9.5}{11}\selectfont Standardisation calculée sur les 215 images d'apprentissage de chaque test.\par}
+\vspace{.4mm}
+\centering
+\includegraphics[width=\linewidth]{assets/svm_vs_knn.pdf}\par
+\vspace{.8mm}
+{\color{RFDeep}\bfseries\fontsize{10.5}{12}\selectfont GFD : 210/216 avec k-NN, contre 197/216 avec SVM.\par}
+\end{frame}
 \end{document}
